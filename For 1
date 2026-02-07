@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Rose Day Panda 🌹</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #ffe6eb, #fff0f5);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      width: 320px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rose {
+      font-size: 60px;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    input {
+      padding: 10px;
+      width: 90%;
+      margin-top: 15px;
+      border: none;
+      border-bottom: 2px solid #ff4d6d;
+      outline: none;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff1e4d;
+      transform: scale(1.05);
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    img {
+      width: 220px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 20px pink;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden YouTube Music -->
+  <iframe
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/2qBWL5Fplu0?autoplay=1&loop=1&playlist=2qBWL5Fplu0"
+    frameborder="0"
+    allow="autoplay">
+  </iframe>
+
+  <div class="card">
+    <div class="rose">🌹</div>
+    <h2>Happy Rose Day 💖</h2>
+    <p>Who should I give this rose to?</p>
+
+    <input type="text" id="nameInput" placeholder="Enter Name">
+
+    <br>
+    <button onclick="giveRose()">Give Rose 🌹</button>
+  </div>
+
+  <script>
+    function giveRose() {
+      const name = document.getElementById("nameInput").value;
+
+      if(name.trim() === "") {
+        alert("Type Panda 😌");
+        return;
+      }
+
+      document.body.innerHTML = `
+        <div style="text-align:center; margin-top:100px;">
+          <h1 style="color:#ff1e4d;">🌹 Happy Rose Day Panda 🌹</h1>
+          <p style="font-size:22px;">You are my Soniya forever 💖</p>
+          <p style="font-size:18px;">This rose is only for you 🌹</p>
+          <p style="font-size:18px;">From your Biscuit 🧸✨</p>
+          <img src="herphoto.jpg">
+        </div>
+      `;
+    }
+
+    // Falling petals
+    setInterval(() => {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.innerHTML = "🌸";
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 5000);
+    }, 500);
+  </script>
+
+</body>
+</html>
